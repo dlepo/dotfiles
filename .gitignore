@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# editor / temp
+*.swp
+*.swo
+*.tmp
+
+# app caches/state not worth syncing as config
+**/Cache/**
+**/Caches/**
+**/GPUCache/**
+**/Code Cache/**
+**/Crashpad/**
+**/logs/**
+**/Logs/**

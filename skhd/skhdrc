@@ -1,0 +1,68 @@
+# Changing focus
+hyper - h : echo "[SKHD] $(date +%H:%M:%S.%N) - focus left window" >> /tmp/skhd_events.log; yabai -m window --focus west
+hyper - j : echo "[SKHD] $(date +%H:%M:%S.%N) - focus bottom window" >> /tmp/skhd_events.log; yabai -m window --focus south 
+hyper - k : echo "[SKHD] $(date +%H:%M:%S.%N) - focus top window" >> /tmp/skhd_events.log; yabai -m window --focus north 
+hyper - l : echo "[SKHD] $(date +%H:%M:%S.%N) - focus right window" >> /tmp/skhd_events.log; yabai -m window --focus east 
+
+# Moving windows 
+lctrl + lshift - h : echo "[SKHD] $(date +%H:%M:%S.%N) - warp current window left" >> /tmp/skhd_events.log; yabai -m window --warp west 
+lctrl + lshift - j : echo "[SKHD] $(date +%H:%M:%S.%N) - warp current window bottom" >> /tmp/skhd_events.log; yabai -m window --warp south 
+lctrl + lshift - k : echo "[SKHD] $(date +%H:%M:%S.%N) - warp current window top" >> /tmp/skhd_events.log; yabai -m window --warp north 
+lctrl + lshift - l : echo "[SKHD] $(date +%H:%M:%S.%N) - warp current window right" >> /tmp/skhd_events.log;yabai -m window --warp east
+
+# Resize windows 
+lctrl + alt - h : yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
+lctrl + alt - j : yabai -m window --resize bottom:0:50 || yabai -m window --resize top:0:50
+lctrl + alt - k : yabai -m window --resize top:0:-50 || yabai -m window --resize bottom:0:-50
+lctrl + alt - l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
+
+# Equalize size of windows
+hyper - e : yabai -m space --balance 
+
+# Rotate windows 
+hyper - r : yabai -m space --rotate 90 
+
+# Rotate on X and Y Axis 
+hyper - x : yabai -m space --mirror x-axis 
+hyper - y : yabai -m space --mirror y-axis 
+
+# Float / Unfloat window 
+hyper - space : yabai -m window --toggle float
+
+# Make window native fullscreen 
+hyper - f : yabai -m window --toggle zoom-fullscreen 
+
+# Restart yabai (FIXED - use launchctl)
+lshift + alt - r : launchctl kickstart -k gui/$(id -u)/org.nixos.yabai
+
+# Switch to spaces 1–6
+hyper - 1 : yabai -m space --focus 1
+hyper - 2 : yabai -m space --focus 2
+hyper - 3 : yabai -m space --focus 3
+hyper - 4 : yabai -m space --focus 4
+hyper - 5 : yabai -m space --focus 5
+hyper - 6 : yabai -m space --focus 6
+
+# Move focused window to space 1–6 (stay on current space, update colors)
+rcmd - 1 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 1" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 1; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+rcmd - 2 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 2" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 2; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+rcmd - 3 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 3" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 3; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+rcmd - 4 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 4" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 4; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+rcmd - 5 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 5" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 5; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+rcmd - 6 : echo "[SKHD] $(date +%H:%M:%S.%N) - Move window to space 6" >> /tmp/skhd_events.log; CURRENT=$(yabai -m query --spaces --space | jq '.index'); yabai -m window --space 6; yabai -m space --focus $CURRENT; sleep 0.1; sketchybar --trigger space_change
+
+# move to next and previous space using 0x21 and 0x1E (key codes for [ and ])
+hyper + cmd - 0x21 : echo "[SKHD] $(date +%H:%M:%S.%N) - change focus to previous space" >> /tmp/skhd_events.log; yabai -m space --focus prev
+hyper + cmd - 0x1E : echo "[SKHD] $(date +%H:%M:%S.%N) - change focus to next space" >> /tmp/skhd_events.log; yabai -m space --focus next
+
+# Test skhd
+hyper - b : echo "SKHD OK" >> /tmp/skhd-test.log
+
+# Launch kitty
+# hyper - return : /run/current-system/sw/bin/kitty --single-instance -d ~
+# hyper - return : /run/current-system/sw/bin/kitty
+
+# reload sketchybar
+
+hyper - p : pkill sketchybar; (sketchybar &)
+
