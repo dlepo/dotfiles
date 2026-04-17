@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # dominic application config repo
 
 This directory is for app-level configs that are intentionally separate from `~/nix-darwin`.
@@ -64,3 +65,7 @@ git clone git@github.com:dlepo/dotfiles.git ~/.config
 aerospace reload-config
 sketchybar --reload
 ```
+=======
+# dotfiles
+pretty self explanatory tbh
+>>>>>>> 4d17b2ba6109e797c4a275f1516f2a932c21b02d
