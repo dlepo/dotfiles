@@ -15,3 +15,23 @@
 **/Crashpad/**
 **/logs/**
 **/Logs/**
+
+# nix/home-manager generated symlinks (recreate on switch)
+git/config
+sketchybar/lua_env.lua
+zsh/.zshenv
+zsh/.zshrc
+zsh/.zprofile
+zsh/.zlogin
+zsh/.zlogout
+zsh/.zcompdump
+
+# machine-local runtime state
+wireshark/recent
+wireshark/recent_common
+zsh/.zsh_history
+
+# local backup artifacts
+**/*.bak
+**/*.save
+karabiner/automatic_backups/
