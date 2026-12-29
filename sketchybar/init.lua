@@ -53,19 +53,21 @@ sbar.default({
 -- Triggered by rift/config.toml's run_on_start subscriptions
 sbar.add("event", "rift_workspace_changed")
 sbar.add("event", "rift_windows_changed")
+sbar.add("event", "rift_layout_changed")
 sbar.add("event", "workspace_late_refresh")
 
 -- One `rift-cli query workspaces` call, flattened by jq (ships with macOS) to
--- one line per workspace:  name|is_focused|is_active|app1<TAB>app2...
+-- one line per workspace:  name|is_focused|is_active|layout_mode|app1<TAB>app2...
 local QUERY = RIFT_CLI .. " query workspaces | /usr/bin/jq -r '.[] | [.name,"
-  .. " (.is_focused|tostring), (.is_active|tostring),"
+  .. " (.is_focused|tostring), (.is_active|tostring), (.layout_mode // \"\"),"
   .. " ([.windows[].app_name // empty] | join(\"\\t\"))] | join(\"|\")'"
 
 local function query_rift()
-  local focused, visible, windows = "", {}, {}
+  local focused, visible, windows, layouts = "", {}, {}, {}
   for line in run(QUERY):gmatch("[^\r\n]+") do
-    local name, is_f, is_v, apps = line:match("^([^|]*)|([^|]*)|([^|]*)|(.*)$")
+    local name, is_f, is_v, layout, apps = line:match("^([^|]*)|([^|]*)|([^|]*)|([^|]*)|(.*)$")
     if name and name ~= "" then
+      layouts[name] = layout
       if is_f == "true" then focused = name end
       if is_v == "true" then visible[name] = true end
       for app in apps:gmatch("[^\t]+") do
@@ -73,7 +75,7 @@ local function query_rift()
       end
     end
   end
-  return { focused = focused, visible = visible, windows = windows }
+  return { focused = focused, visible = visible, windows = windows, layouts = layouts }
 end
 
 local last_props_sig = {}
@@ -138,7 +140,8 @@ local function update_all(mode)
     local props = {
       icon                    = icons,
       ["icon.drawing"]        = "on",
-      label                   = ws,
+      -- Caps+. (rift/toggle-scrolling.sh) puts a workspace in scrolling mode
+      label                   = state.layouts[ws] == "scrolling" and (ws .. " ↔") or ws,
       ["background.drawing"]  = "on",
     }
 
@@ -252,6 +255,7 @@ end)
 -- focused/visible set so the highlight doesn't snap mid-switch.
 trigger:subscribe({
   "rift_windows_changed",
+  "rift_layout_changed",
   "space_windows_change",
   "front_app_switched",
 }, function(env)

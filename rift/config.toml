@@ -7,8 +7,7 @@
 # bindings below, and add the name to WORKSPACES in sketchybar/init.lua.
 
 [settings]
-default_disable = false        # tile every Space without toggling it on first
-animate = false
+animate = true
 focus_follows_mouse = true
 mouse_follows_focus = true
 hot_reload = true
@@ -18,24 +17,50 @@ hot_reload = true
 run_on_start = [
   "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed'",
   "/opt/homebrew/bin/rift-cli subscribe cli --event windows_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_windows_changed'",
+  "/opt/homebrew/bin/rift-cli subscribe cli --event layout_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_layout_changed'",
   "/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed",
 ]
+default_disable = false
+animation_duration = 0.17
 
 [settings.layout]
-mode = "traditional"           # i3-style tiles; Caps+Comma toggles a stack, Caps+Slash flips the split
+mode = "traditional"           # i3-style tiles; Caps+Comma toggles a stack, Caps+Slash flips the split, Caps+Period toggles scrolling
+
+[settings.ui]
+
+[settings.ui.menu_bar]
+enabled = true
+show_binding_mode = false
+display_style = "layout"
+active_label = "name"
+show_fullscreen_indicator = false
+
+[settings.ui.mission_control]
+enabled = false
+fade_enabled = true
 
 [settings.layout.stack]
 stack_offset = 30.0            # how far stacked windows peek out
 
+[settings.layout.bsp]
+split_by_aspect_ratio = true
+
+
+[settings.layout.scrolling]
+column_width_ratio = 0.7
+preserve_window_sizes = false
+alignment = "center"
+focus_navigation_style = "anchored"
+
 [settings.layout.gaps.outer]
-top = 6
-left = 6
-bottom = 6
-right = 6
+top = 4.0
+left = 4.0
+bottom = 4.0
+right = 4.0
 
 [settings.layout.gaps.inner]
-horizontal = 4
-vertical = 4
+horizontal = 4.0
+vertical = 4.0
 
 [virtual_workspaces]
 enabled = true
@@ -56,6 +81,7 @@ wm_send = "Ctrl + Alt + Meta"  # Meta = Cmd
 # Layout
 "wm + Slash" = "toggle_orientation"
 "wm + Comma" = "toggle_stack"
+"wm + Period" = { exec = ["/bin/sh", "-c", "exec \"$HOME/.config/rift/toggle-scrolling.sh\""] }  # this workspace: traditional <-> scrolling
 "wm + Minus" = "resize_window_shrink"
 "wm + Equal" = "resize_window_grow"
 
