@@ -18,7 +18,9 @@
 
 zsh/.zlogin
 zsh/.zlogout
-zsh/.zcompdump
+# zsh completion caches, regenerated per machine
+zsh/.zcompdump*
+zsh/.zcompcache/
 
 # machine-local runtime state
 wireshark/recent
