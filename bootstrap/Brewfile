@@ -29,6 +29,7 @@ cask "kitty"
 cask "raycast"
 cask "obsidian"
 cask "zen"
+cask "brave-browser"
 cask "bitwarden"
 # cask "sioyek"   # disabled by Homebrew (fails Gatekeeper); install from github.com/ahrm/sioyek releases
 cask "vesktop"
