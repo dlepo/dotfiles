@@ -1,6 +1,16 @@
 #!/bin/sh
-# Caps+. (see config.toml): flip the focused workspace between traditional and scrolling.
+# Caps+. / Caps+, (see config.toml): step the focused workspace to the next / previous
+# tiling layout. Usage: cycle-layout.sh next|prev
 CLI=/opt/homebrew/bin/rift-cli
-mode=$($CLI query workspaces | /usr/bin/jq -r '.[] | select(.is_focused) | .layout_mode')
-[ "$mode" = scrolling ] && next=traditional || next=scrolling
+MODES="traditional bsp stack master_stack scrolling"
+
+current=$($CLI query workspaces | /usr/bin/jq -r '.[] | select(.is_focused) | .layout_mode')
+[ "$1" = prev ] && MODES=$(echo $MODES | tr ' ' '\n' | tail -r | tr '\n' ' ')
+
+set -- $MODES
+first=$1 next=$1
+while [ $# -gt 0 ]; do
+  if [ "$1" = "$current" ]; then next=${2:-$first}; break; fi
+  shift
+done
 exec $CLI execute workspace set-layout "$next"

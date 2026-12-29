@@ -78,6 +78,15 @@ local function query_rift()
   return { focused = focused, visible = visible, windows = windows, layouts = layouts }
 end
 
+-- Marker after a workspace's name for each non-default layout (traditional shows none)
+local LAYOUT_MARK = {
+  bsp          = "⊞",
+  stack        = "≡",
+  master_stack = "◧",
+  scrolling    = "↔",
+  floating     = "◇",
+}
+
 local last_props_sig = {}
 
 local function props_signature(props)
@@ -140,8 +149,8 @@ local function update_all(mode)
     local props = {
       icon                    = icons,
       ["icon.drawing"]        = "on",
-      -- Caps+. (rift/toggle-scrolling.sh) puts a workspace in scrolling mode
-      label                   = state.layouts[ws] == "scrolling" and (ws .. " ↔") or ws,
+      -- Caps+. / Caps+, (rift/cycle-layout.sh) change a workspace's layout
+      label                   = LAYOUT_MARK[state.layouts[ws]] and (ws .. " " .. LAYOUT_MARK[state.layouts[ws]]) or ws,
       ["background.drawing"]  = "on",
     }
 

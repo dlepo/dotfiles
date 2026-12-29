@@ -24,7 +24,7 @@ default_disable = false
 animation_duration = 0.17
 
 [settings.layout]
-mode = "traditional"           # i3-style tiles; Caps+Comma toggles a stack, Caps+Slash flips the split, Caps+Period toggles scrolling
+mode = "traditional"           # i3-style tiles; Caps+Period / Caps+Comma cycle layouts, Caps+Slash flips the split
 
 [settings.ui]
 
@@ -80,8 +80,9 @@ wm_send = "Ctrl + Alt + Meta"  # Meta = Cmd
 
 # Layout
 "wm + Slash" = "toggle_orientation"
-"wm + Comma" = "toggle_stack"
-"wm + Period" = { exec = ["/bin/sh", "-c", "exec \"$HOME/.config/rift/toggle-scrolling.sh\""] }  # this workspace: traditional <-> scrolling
+# Cycle this workspace: traditional -> bsp -> stack -> master_stack -> scrolling (rift/cycle-layout.sh)
+"wm + Period" = { exec = ["/bin/sh", "-c", "exec \"$HOME/.config/rift/cycle-layout.sh\" next"] }
+"wm + Comma" = { exec = ["/bin/sh", "-c", "exec \"$HOME/.config/rift/cycle-layout.sh\" prev"] }
 "wm + Minus" = "resize_window_shrink"
 "wm + Equal" = "resize_window_grow"
 
