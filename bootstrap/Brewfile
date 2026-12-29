@@ -33,7 +33,6 @@ cask "bitwarden"
 # cask "sioyek"   # disabled by Homebrew (fails Gatekeeper); install from github.com/ahrm/sioyek releases
 cask "vesktop"
 cask "claude-code"
-cask "bluestacks"
 
 # --- Fonts ---
 cask "font-jetbrains-mono-nerd-font"
