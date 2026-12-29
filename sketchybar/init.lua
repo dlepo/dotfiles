@@ -1,7 +1,8 @@
 local home = os.getenv("HOME") or "/Users/dominic"
 local config_dir = home .. "/.config/sketchybar"
 
-pcall(dofile, config_dir .. "/lua_env.lua")
+-- SbarLua (sketchybar.so) is installed here by bootstrap/install.sh
+package.cpath = home .. "/.local/share/sketchybar_lua/?.so;" .. package.cpath
 package.path = config_dir .. "/?.lua;" .. package.path
 
 local sbar = require("sketchybar")
@@ -257,7 +258,7 @@ end
 -- Each trailing refresh stops chaining as soon as nothing changes, so in the
 -- common case we do at most 1–2 extra queries. LATE_MAX_CHAIN caps it even if
 -- state keeps changing, so we can't spin forever.
-local SKETCHYBAR_BIN = "/etc/profiles/per-user/dominic/bin/sketchybar"
+local SKETCHYBAR_BIN = "/opt/homebrew/bin/sketchybar"
 local LATE_DELAY_S   = 0.25
 local LATE_MAX_CHAIN = 4
 local late_chain_left = 0

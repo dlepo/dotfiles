@@ -16,12 +16,6 @@
 **/logs/**
 **/Logs/**
 
-# nix/home-manager generated symlinks (recreate on switch)
-git/config
-sketchybar/lua_env.lua
-zsh/.zshenv
-zsh/.zshrc
-zsh/.zprofile
 zsh/.zlogin
 zsh/.zlogout
 zsh/.zcompdump
@@ -35,3 +29,7 @@ zsh/.zsh_history
 **/*.bak
 **/*.save
 karabiner/automatic_backups/
+
+# credentials / app-managed state
+gh/hosts.yml
+raycast/

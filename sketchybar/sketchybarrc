@@ -4,6 +4,6 @@ unset LUA_CPATH
 pkill -f "$HOME/.config/sketchybar/init.lua" 2>/dev/null || true
 nohup /bin/sh -c '
   echo "[start] $(date)" >>/tmp/sketchybar-lua.log
-  /etc/profiles/per-user/dominic/bin/lua "$HOME/.config/sketchybar/init.lua" >>/tmp/sketchybar-lua.log 2>&1
+  /opt/homebrew/bin/lua "$HOME/.config/sketchybar/init.lua" >>/tmp/sketchybar-lua.log 2>&1
   echo "[exit:$?] $(date)" >>/tmp/sketchybar-lua.log
 ' </dev/null >/dev/null 2>&1 &

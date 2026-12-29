@@ -4,13 +4,13 @@
 config-version = 2
 
 after-startup-command = [
-    'exec-and-forget /etc/profiles/per-user/dominic/bin/sketchybar --trigger aerospace_workspace_change'
+    'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change'
   ]
 
 exec-on-workspace-change = [
   '/bin/bash',
   '-c',
-  '/etc/profiles/per-user/dominic/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE'
+  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE'
 ]
 
 start-at-login = true
@@ -46,7 +46,7 @@ on-mode-changed = []
 
 [mode.main.binding]
 
-ctrl-alt-shift-r = 'exec-and-forget /etc/profiles/per-user/dominic/bin/sketchybar --reload'
+ctrl-alt-shift-r = 'exec-and-forget /opt/homebrew/bin/sketchybar --reload'
 
 ctrl-alt-slash = 'layout tiles horizontal vertical'
 ctrl-alt-comma = 'layout accordion horizontal vertical'

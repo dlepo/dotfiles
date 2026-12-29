@@ -1,0 +1,7 @@
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false
+[user]
+	email = dleporepdx@gmail.com
+	name = dlepo

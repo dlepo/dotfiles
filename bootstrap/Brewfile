@@ -1,0 +1,40 @@
+# Everything installed on this Mac. Apply with:
+#   brew bundle --file ~/.config/bootstrap/Brewfile
+# To see what's installed but missing from here:
+#   brew bundle cleanup --file ~/.config/bootstrap/Brewfile
+
+tap "nikitabobko/tap"
+tap "FelixKratz/formulae"
+
+# --- CLI ---
+brew "git"
+brew "gh"
+brew "neovim"
+brew "fastfetch"
+brew "eza"
+brew "fd"
+brew "ripgrep"
+brew "python@3.13"
+brew "uv"            # python packages (numpy, matplotlib) go in a uv venv
+brew "lua"           # runs sketchybar/init.lua; SbarLua is built against 5.5
+brew "dockutil"      # used by macos.sh to set Dock apps
+
+# --- Bar / window manager ---
+brew "FelixKratz/formulae/sketchybar"
+cask "nikitabobko/tap/aerospace"
+cask "karabiner-elements"
+
+# --- Apps ---
+cask "kitty"
+cask "raycast"
+cask "obsidian"
+cask "zen"
+cask "bitwarden"
+# cask "sioyek"   # disabled by Homebrew (fails Gatekeeper); install from github.com/ahrm/sioyek releases
+cask "vesktop"
+cask "claude-code"
+cask "bluestacks"
+
+# --- Fonts ---
+cask "font-jetbrains-mono-nerd-font"
+cask "font-sketchybar-app-font"
