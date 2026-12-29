@@ -34,7 +34,7 @@ local function run(cmd)
   return out
 end
 
-local WORKSPACES = {"1","2","3","4","5","6","7","8","9","P","Z"}
+local WORKSPACES = {"1","2","3","4","5","6","7","8","9","P","V","Z"}
 
 sbar.bar({
   color          = 0xee1e1e2e,

@@ -19,8 +19,8 @@ __icon_map() {
     "Terminal")    icon_result=":terminal:" ;;
     "Safari")    icon_result=":safari:" ;;
     "Google Chrome")    icon_result=":google_chrome:" ;;
-    "Microsoft Word")    icon_result=":microsoft_word:" ;;
     "Cursor")    icon_result=":cursor:" ;;
+    "Spotify")    icon_result=":spotify:" ;;
     *)        icon_result="" ;;
   esac
 }

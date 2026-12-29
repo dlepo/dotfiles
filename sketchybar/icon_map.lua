@@ -1,7 +1,7 @@
 return {
   ["Finder"]              = ":finder:",
   ["Zen"]                 = ":zen_browser:",
-  ["Obsidian"]            = ":zen_browser:",
+  ["Obsidian"]            = ":obsidian:",
   ["Bitwarden"]           = ":bit_warden:",
   ["sioyek"]              = ":sioyek:",
   ["kitty"]               = ":kitty:",
