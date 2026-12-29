@@ -6,9 +6,10 @@ Everything needed to rebuild this Mac lives in this repo. No Nix.
 
 ```bash
 xcode-select --install                                   # git + compilers
-git clone git@github.com:dlepo/dotfiles.git ~/.config
+git clone https://github.com/dlepo/dotfiles.git ~/.config
 ~/.config/bootstrap/install.sh                           # needs your password a few times
 ```
+After restoring your SSH key: `git -C ~/.config remote set-url origin git@github.com:dlepo/dotfiles.git` (so you can push).
 Then log out and back in. Grant AeroSpace and Karabiner their Accessibility / Input Monitoring permissions when macOS asks.
 
 ## What's where

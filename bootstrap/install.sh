@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fresh-Mac setup. Safe to re-run.
 #   xcode-select --install
-#   git clone git@github.com:dlepo/dotfiles.git ~/.config
+#   git clone https://github.com/dlepo/dotfiles.git ~/.config
 #   ~/.config/bootstrap/install.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
