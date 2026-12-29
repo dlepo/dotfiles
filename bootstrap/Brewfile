@@ -32,6 +32,10 @@ cask "zen"
 cask "bitwarden"
 # cask "sioyek"   # disabled by Homebrew (fails Gatekeeper); install from github.com/ahrm/sioyek releases
 cask "vesktop"
+cask "spotify"
+cask "steam"
+cask "tor-browser"
+cask "zoom"
 cask "claude-code"
 
 # --- Fonts ---
