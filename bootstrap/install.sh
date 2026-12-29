@@ -16,6 +16,8 @@ echo "==> Packages (Brewfile)"
 # Homebrew 7+ requires third-party taps to be trusted before use
 brew tap felixkratz/formulae
 brew trust felixkratz/formulae
+brew tap acsandmann/tap
+brew trust acsandmann/tap
 brew bundle --file "$HERE/Brewfile" || echo "!! Some packages failed (see above); continuing with the rest of setup."
 
 echo "==> SbarLua (Lua bindings for SketchyBar)"
@@ -38,7 +40,7 @@ echo "==> macOS defaults"
 
 echo "==> Start services"
 brew services restart sketchybar
-open -a AeroSpace || true
+brew services restart rift
 open -a Karabiner-Elements || true
 
 echo "Done. Log out and back in for key-repeat and menu-bar settings."

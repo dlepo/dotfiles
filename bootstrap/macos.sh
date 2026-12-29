@@ -4,10 +4,11 @@ set -euo pipefail
 
 # Dock
 defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock mru-spaces -bool false      # don't reorder Spaces (needed for AeroSpace)
+defaults write com.apple.dock mru-spaces -bool false      # don't reorder Spaces (keeps Rift workspaces stable)
 defaults write com.apple.dock orientation -string bottom
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock tilesize -int 36
+defaults write com.apple.spaces spans-displays -bool false # "Displays have separate Spaces" (required by Rift)
 for corner in tl tr br bl; do                              # disable hot corners
   defaults write com.apple.dock "wvous-${corner}-corner" -int 1
 done

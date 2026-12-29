@@ -8,24 +8,7 @@ package.path = config_dir .. "/?.lua;" .. package.path
 local sbar = require("sketchybar")
 local icon_map = require("icon_map")
 
-local ok_aero, Aerospace = pcall(require, "aerospace")
-local aero
-
-local function get_aero()
-  if not ok_aero then return nil end
-  if aero then
-    local ok = pcall(function() return aero:is_initialized() end)
-    if ok and aero:is_initialized() then return aero end
-    pcall(function() aero:close() end)
-  end
-  local ok, client = pcall(Aerospace.new)
-  if ok then aero = client; return aero end
-  return nil
-end
-
-local function trim(s)
-  return (s or ""):gsub("^%s+", ""):gsub("%s+$", "")
-end
+local RIFT_CLI = "/opt/homebrew/bin/rift-cli"
 
 local function run(cmd)
   local h = io.popen(cmd .. " 2>/dev/null")
@@ -35,6 +18,7 @@ local function run(cmd)
   return out
 end
 
+-- Must match workspace_names in rift/config.toml (same order: Rift switches by index)
 local WORKSPACES = {"1","2","3","4","5","6","7","8","9","P","V","Z"}
 
 sbar.bar({
@@ -66,53 +50,30 @@ sbar.default({
   ["background.drawing"]    = "on",
 })
 
-sbar.add("event", "aerospace_workspace_change")
+-- Triggered by rift/config.toml's run_on_start subscriptions
+sbar.add("event", "rift_workspace_changed")
+sbar.add("event", "rift_windows_changed")
 sbar.add("event", "workspace_late_refresh")
 
-local function query_native()
-  local client = get_aero()
-  if not client then return nil end
+-- One `rift-cli query workspaces` call, flattened by jq (ships with macOS) to
+-- one line per workspace:  name|is_focused|is_active|app1<TAB>app2...
+local QUERY = RIFT_CLI .. " query workspaces | /usr/bin/jq -r '.[] | [.name,"
+  .. " (.is_focused|tostring), (.is_active|tostring),"
+  .. " ([.windows[].app_name // empty] | join(\"\\t\"))] | join(\"|\")'"
 
-  local ok_ws, workspaces = pcall(function() return client:query_workspaces() end)
-  if not ok_ws or type(workspaces) ~= "table" then
-    pcall(function() client:reconnect() end)
-    ok_ws, workspaces = pcall(function() return client:query_workspaces() end)
-    if not ok_ws or type(workspaces) ~= "table" then return nil end
-  end
-
-  local focused, visible = "", {}
-  for _, ws in ipairs(workspaces) do
-    local name = tostring(ws.workspace or "")
-    local is_f = ws["workspace-is-focused"]
-    local is_v = ws["workspace-is-visible"]
-    if type(is_f) == "string" then is_f = is_f:lower() == "true" end
-    if type(is_v) == "string" then is_v = is_v:lower() == "true" end
-    if name ~= "" and is_f then focused = name end
-    if name ~= "" and is_v then visible[name] = true end
-  end
-
-  local ok_w, windows = pcall(function() return client:list_all_windows() end)
-  if not ok_w or type(windows) ~= "table" then windows = {} end
-
-  return { focused = focused, visible = visible, windows = windows }
-end
-
-local function query_cli()
-  local focused = trim(run("aerospace list-workspaces --focused | head -n 1"))
-  local vis_set = {}
-  for line in run("aerospace list-workspaces --monitor all --visible"):gmatch("[^\r\n]+") do
-    local k = trim(line); if k ~= "" then vis_set[k] = true end
-  end
-
-  local windows = {}
-  for line in run("aerospace list-windows --all --format '%{workspace}|%{app-name}'"):gmatch("[^\r\n]+") do
-    local ws, app = line:match("^([^|]+)|(.+)$")
-    if ws and app then
-      windows[#windows+1] = { workspace = trim(ws), ["app-name"] = trim(app) }
+local function query_rift()
+  local focused, visible, windows = "", {}, {}
+  for line in run(QUERY):gmatch("[^\r\n]+") do
+    local name, is_f, is_v, apps = line:match("^([^|]*)|([^|]*)|([^|]*)|(.*)$")
+    if name and name ~= "" then
+      if is_f == "true" then focused = name end
+      if is_v == "true" then visible[name] = true end
+      for app in apps:gmatch("[^\t]+") do
+        windows[#windows + 1] = { workspace = name, ["app-name"] = app }
+      end
     end
   end
-
-  return { focused = focused, visible = vis_set, windows = windows }
+  return { focused = focused, visible = visible, windows = windows }
 end
 
 local last_props_sig = {}
@@ -132,16 +93,16 @@ local ANIM_CURVE    = "tanh"
 local ANIM_DURATION = 8
 local first_update  = true
 
--- Cached authoritative focus/visibility from the last Aerospace workspace
--- change. `space_windows_change` events (fired during Aerospace's 1px offscreen
--- shuffle) can transiently report different focus/visibility; we keep using
+-- Cached authoritative focus/visibility from the last Rift workspace
+-- change. `space_windows_change` events (fired while Rift hides/shows a
+-- workspace's windows) can transiently report different focus/visibility; we keep using
 -- these cached values on icon-only refreshes so the highlight doesn't snap.
 local last_focused = ""
 local last_visible = {}
 
 local function update_all(mode)
   mode = mode or "full"
-  local state = query_native() or query_cli()
+  local state = query_rift()
 
   local ws_icons, occupied = {}, {}
   for _, win in ipairs(state.windows) do
@@ -224,13 +185,13 @@ local function update_all(mode)
   return true
 end
 
-for _, ws in ipairs(WORKSPACES) do
+for i, ws in ipairs(WORKSPACES) do
   sbar.add("item", "space." .. ws, {
     position     = "left",
     label        = ws,
     icon         = "",
     width        = "dynamic",
-    click_script = "aerospace workspace " .. ws,
+    click_script = RIFT_CLI .. " execute workspace switch " .. (i - 1),
   })
 end
 
@@ -249,10 +210,10 @@ local function run_update_all(mode)
   return changed
 end
 
--- Aerospace's window list can lag behind SketchyBar's events:
+-- Rift's window list can lag behind SketchyBar's events:
 --   * Close the last window of an app (⌘W without quitting) → our immediate
 --     query still lists the dying window, and no further event fires.
---   * Opening many windows fast → we query before Aerospace registers them
+--   * Opening many windows fast → we query before Rift registers them
 --     and paint an undercount.
 -- After an event burst, fire a self-chaining trailing re-query every 250ms.
 -- Each trailing refresh stops chaining as soon as nothing changes, so in the
@@ -276,20 +237,21 @@ local function schedule_late_refresh()
   trigger_late_refresh()
 end
 
--- Aerospace's own workspace-change is authoritative; refresh everything.
-trigger:subscribe({ "aerospace_workspace_change" }, function(env)
+-- Rift's own workspace-change is authoritative; refresh everything.
+trigger:subscribe({ "rift_workspace_changed" }, function(env)
   run_update_all("full")
   schedule_late_refresh()
 end)
 
+-- `rift_windows_changed` comes from Rift when a workspace gains/loses windows.
 -- `space_windows_change` fires on macOS window open/close events, including
--- during Aerospace's 1px offscreen shuffle. `front_app_switched` catches the
--- "closed all windows of an app but the app stays running" case, where
--- `space_windows_change` alone sometimes leaves a stale icon because Aerospace
--- hasn't dropped the window yet when we query. Both run in icons-only mode,
--- reusing the last known focused/visible set so the highlight doesn't snap
--- when Aerospace briefly reports transient state mid-shuffle.
+-- while Rift hides a workspace offscreen. `front_app_switched` catches the
+-- "closed all windows of an app but the app stays running" case, where the
+-- others sometimes leave a stale icon because Rift hasn't dropped the window
+-- yet when we query. All run in icons-only mode, reusing the last known
+-- focused/visible set so the highlight doesn't snap mid-switch.
 trigger:subscribe({
+  "rift_windows_changed",
   "space_windows_change",
   "front_app_switched",
 }, function(env)

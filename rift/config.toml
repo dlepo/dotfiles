@@ -1,0 +1,112 @@
+# Rift tiling window manager: https://github.com/acsandmann/rift
+# Every option, with comments: /opt/homebrew/opt/rift/share/rift/rift.default.toml
+# Saving this file hot-reloads it. Changes to run_on_start need: brew services restart rift
+#
+# Workspaces are addressed by zero-based index (1 → 0, … Z → 11). To add one,
+# append a name to workspace_names, bump default_workspace_count, add two
+# bindings below, and add the name to WORKSPACES in sketchybar/init.lua.
+
+[settings]
+default_disable = false        # tile every Space without toggling it on first
+animate = false
+focus_follows_mouse = true
+mouse_follows_focus = true
+hot_reload = true
+
+# Tell SketchyBar when workspaces or their windows change (see sketchybar/init.lua).
+# The last line paints the bar once Rift is up.
+run_on_start = [
+  "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed'",
+  "/opt/homebrew/bin/rift-cli subscribe cli --event windows_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_windows_changed'",
+  "/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed",
+]
+
+[settings.layout]
+mode = "traditional"           # i3-style tiles; Caps+Comma toggles a stack, Caps+Slash flips the split
+
+[settings.layout.stack]
+stack_offset = 30.0            # how far stacked windows peek out
+
+[settings.layout.gaps.outer]
+top = 6
+left = 6
+bottom = 6
+right = 6
+
+[settings.layout.gaps.inner]
+horizontal = 4
+vertical = 4
+
+[virtual_workspaces]
+enabled = true
+mode = "global"                # one list across displays; each workspace lives on one display
+default_workspace_count = 12
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "P", "V", "Z"]
+
+# Caps Lock sends Ctrl+Option (karabiner/), so "wm" is Caps Lock.
+[modifier_combinations]
+wm = "Ctrl + Alt"
+wm_move = "Ctrl + Alt + Shift"
+wm_send = "Ctrl + Alt + Meta"  # Meta = Cmd
+
+[keys]
+"wm_move + R" = { exec = ["/opt/homebrew/bin/sketchybar", "--reload"] }
+"wm + Enter" = { exec = ["/bin/sh", "-c", "exec /Applications/kitty.app/Contents/MacOS/kitty --single-instance --directory \"$HOME\""] }
+
+# Layout
+"wm + Slash" = "toggle_orientation"
+"wm + Comma" = "toggle_stack"
+"wm + Minus" = "resize_window_shrink"
+"wm + Equal" = "resize_window_grow"
+
+# Focus / move windows
+"wm + H" = { move_focus = "left" }
+"wm + J" = { move_focus = "down" }
+"wm + K" = { move_focus = "up" }
+"wm + L" = { move_focus = "right" }
+"wm_move + H" = { move_node = "left" }
+"wm_move + J" = { move_node = "down" }
+"wm_move + K" = { move_node = "up" }
+"wm_move + L" = { move_node = "right" }
+
+# Switch workspace
+"wm + 1" = { switch_to_workspace = 0 }
+"wm + 2" = { switch_to_workspace = 1 }
+"wm + 3" = { switch_to_workspace = 2 }
+"wm + 4" = { switch_to_workspace = 3 }
+"wm + 5" = { switch_to_workspace = 4 }
+"wm + 6" = { switch_to_workspace = 5 }
+"wm + 7" = { switch_to_workspace = 6 }
+"wm + 8" = { switch_to_workspace = 7 }
+"wm + 9" = { switch_to_workspace = 8 }
+"wm + P" = { switch_to_workspace = 9 }
+"wm + V" = { switch_to_workspace = 10 }
+"wm + Z" = { switch_to_workspace = 11 }
+"wm + Tab" = "switch_to_last_workspace"
+
+# Send focused window to workspace
+"wm_send + 1" = { move_window_to_workspace = 0 }
+"wm_send + 2" = { move_window_to_workspace = 1 }
+"wm_send + 3" = { move_window_to_workspace = 2 }
+"wm_send + 4" = { move_window_to_workspace = 3 }
+"wm_send + 5" = { move_window_to_workspace = 4 }
+"wm_send + 6" = { move_window_to_workspace = 5 }
+"wm_send + 7" = { move_window_to_workspace = 6 }
+"wm_send + 8" = { move_window_to_workspace = 7 }
+"wm_send + 9" = { move_window_to_workspace = 8 }
+"wm_send + P" = { move_window_to_workspace = 9 }
+"wm_send + V" = { move_window_to_workspace = 10 }
+"wm_send + Z" = { move_window_to_workspace = 11 }
+"wm_send + Tab" = { move_workspace_to_display = { selector = "next", wrap_around = true } }
+
+"wm + Semicolon" = { binding_mode = "service" }
+
+# Caps+; then one key, then back to normal
+[binding_modes.service]
+"Escape" = ["reload_config", { binding_mode = "default" }]
+"R" = ["balance", { binding_mode = "default" }]                  # even out window sizes
+"F" = ["toggle_window_floating", { binding_mode = "default" }]
+"H" = [{ join_window = "left" }, { binding_mode = "default" }]
+"J" = [{ join_window = "down" }, { binding_mode = "default" }]
+"K" = [{ join_window = "up" }, { binding_mode = "default" }]
+"L" = [{ join_window = "right" }, { binding_mode = "default" }]

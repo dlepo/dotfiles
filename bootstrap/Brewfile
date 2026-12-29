@@ -3,7 +3,7 @@
 # To see what's installed but missing from here:
 #   brew bundle cleanup --file ~/.config/bootstrap/Brewfile
 
-tap "nikitabobko/tap"
+tap "acsandmann/tap"
 tap "FelixKratz/formulae"
 
 # --- CLI ---
@@ -21,7 +21,7 @@ brew "dockutil"      # used by macos.sh to set Dock apps
 
 # --- Bar / window manager ---
 brew "FelixKratz/formulae/sketchybar"
-cask "nikitabobko/tap/aerospace"
+brew "acsandmann/tap/rift"   # tiling WM; config in rift/
 cask "karabiner-elements"
 
 # --- Apps ---
