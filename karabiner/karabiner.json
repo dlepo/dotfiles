@@ -21,20 +21,6 @@
                                 "type": "basic"
                             }
                         ]
-                    },
-                    {
-                        "enabled": false,
-                        "manipulators": [
-                            {
-                                "description": "Hyper + Return opens Kitty via Automator workflow",
-                                "from": {
-                                    "key_code": "return_or_enter",
-                                    "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
-                                },
-                                "to": [{ "shell_command": "automator ~/Library/Services/'open kitty.workflow'" }],
-                                "type": "basic"
-                            }
-                        ]
                     }
                 ]
             },

@@ -25,7 +25,7 @@ brew "acsandmann/tap/rift"   # tiling WM; config in rift/
 cask "karabiner-elements"
 
 # --- Apps ---
-cask "kitty"
+cask "rex-app"     # terminal (Caps+Enter); kitty/ config is kept but unused
 cask "raycast"
 cask "obsidian"
 cask "zen"

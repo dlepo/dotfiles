@@ -76,7 +76,7 @@ wm_send = "Ctrl + Alt + Meta"  # Meta = Cmd
 
 [keys]
 "wm_move + R" = { exec = ["/opt/homebrew/bin/sketchybar", "--reload"] }
-"wm + Enter" = { exec = ["/bin/sh", "-c", "exec /Applications/kitty.app/Contents/MacOS/kitty --single-instance --directory \"$HOME\""] }
+"wm + Enter" = { exec = ["/usr/bin/open", "-a", "Rex"] }
 
 # Layout
 "wm + Slash" = "toggle_orientation"

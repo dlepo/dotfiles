@@ -4,6 +4,7 @@ return {
   ["Obsidian"]            = ":obsidian:",
   ["Bitwarden"]           = ":bit_warden:",
   ["sioyek"]              = ":sioyek:",
+  ["Rex"]                 = ":terminal:",
   ["kitty"]               = ":kitty:",
   ["Karabiner-Elements"]  = ":karabiner_elements:",
   ["Karabiner-EventViewer"] = ":karabiner_elements_event_viewer:",

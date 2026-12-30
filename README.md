@@ -5,7 +5,7 @@ Everything needed to rebuild this Mac lives in this repo. No Nix.
 ## After a fresh reset (or a new Mac)
 
 1. **Setup Assistant**: connect to Wi-Fi, create the user `dominic` (keeps paths matching), sign in to your Apple Account.
-2. **Open Terminal** (kitty isn't installed yet) and install the command line tools. Wait for the dialog to finish:
+2. **Open Terminal** (Rex isn't installed yet) and install the command line tools. Wait for the dialog to finish:
    ```bash
    xcode-select --install
    ```
@@ -45,7 +45,7 @@ Caps Lock is remapped to Ctrl+Option by Karabiner and acts as the WM key. All bi
 | Caps + Cmd + Tab | Move workspace to next display |
 | Caps + / and Caps + , | Flip split direction / toggle stack |
 | Caps + - and Caps + = | Shrink / grow window |
-| Caps + Enter | New kitty window |
+| Caps + Enter | Open Rex |
 | Caps + Shift + R | Reload SketchyBar |
 | Caps + ; then Esc / R / F / H·J·K·L | Reload Rift / balance sizes / float window / join with neighbour |
 
@@ -60,7 +60,8 @@ Caps Lock is remapped to Ctrl+Option by Karabiner and acts as the WM key. All bi
 | `sketchybar/` | `sketchybarrc` starts `init.lua` with Homebrew's `lua`; `init.lua` loads SbarLua from `~/.local/share/sketchybar_lua/`. |
 | `karabiner/` | Hotkeys. |
 | `zsh/` | `.zshenv` (PATH, EDITOR), `.zprofile` (Homebrew), `.zshrc` (prompt, aliases, history). `~/.zshenv` points zsh here. |
-| `git/`, `kitty/`, `nvim/` | App configs. |
+| `git/`, `nvim/` | App configs. |
+| `kitty/` | Old terminal config, kept for reference. Rex replaced kitty. |
 
 ## Everyday
 
@@ -78,4 +79,5 @@ A new Mac won't have these, and nothing here uses them. Safe to remove when conv
 
 - **Nix / nix-darwin**: `/nix`, `~/.nix-profile`, `~/nix-darwin/`, `/Applications/Nix Apps`, `~/Applications/Home Manager Apps` (old copies of Bitwarden, kitty, sioyek). Remove with `/nix/nix-installer uninstall`.
 - **python.org Python 3.14** in `/Applications/Python 3.14` and its PATH lines in `~/.zprofile`. zsh ignores `~/.zprofile` (ZDOTDIR points to `~/.config/zsh`); Homebrew's `python@3.13` + `uv` is the real Python.
+- **kitty** (`/Applications/kitty.app`): replaced by Rex, no longer in the Brewfile. Remove with `brew uninstall --cask kitty` (its config in `kitty/` stays).
 - `~/.profile` (rustup's `. "$HOME/.cargo/env"`), which zsh doesn't read either.
